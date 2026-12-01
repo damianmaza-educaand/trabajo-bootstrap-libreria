@@ -2,128 +2,165 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Factura · Página &amp; Tinta</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/componentes.css">
-  <link rel="stylesheet" href="css/paginas.css">
-  <!-- Esta hoja solo se aplica al imprimir o guardar en PDF -->
-  <link rel="stylesheet" href="css/impresion.css" media="print">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Librería Online - Factura y envío</title>
+  <!-- Bootstrap 4 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <!-- CSS propio -->
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body data-pagina="factura">
+<body>
 
-  <!-- ===================== CABECERA / NAVBAR ===================== -->
-  <header>
-    <nav class="navbar navbar-expand-lg navbar-dark navbar-libreria" aria-label="Navegación principal">
-      <div class="container">
-        <a class="navbar-brand fs-4" href="index.html"><i class="bi bi-book-half"></i> Página &amp; Tinta</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="menu">
-          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
-            <li class="nav-item"><a class="nav-link" href="index.html#catalogo">Catálogo</a></li>
-            <li class="nav-item"><a class="nav-link active" aria-current="page" href="factura.html">Última factura</a></li>
-            <li class="nav-item">
-              <a class="nav-link position-relative" href="carrito.html" aria-label="Ver carrito">
-                <i class="bi bi-cart3 fs-5"></i>
-                <span class="contador-carrito d-none">0</span>
-              </a>
-            </li>
-          </ul>
-        </div>
+  <!-- Navbar de Bootstrap -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Librería Online</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Mostrar menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="carrito.html">Carrito</a>
+          </li>
+          <li class="nav-item active">
+            <a class="nav-link" href="factura.html">Factura y envío</a>
+          </li>
+        </ul>
       </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+        <li class="breadcrumb-item"><a href="carrito.html">Carrito</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Factura y envío</li>
+      </ol>
     </nav>
-  </header>
 
-  <main class="container py-4">
-    <ol class="pasos" aria-label="Proceso de compra">
-      <li class="hecho"><span>Carrito</span></li>
-      <li class="hecho"><span>Datos de envío</span></li>
-      <li class="actual" aria-current="step"><span>Factura</span></li>
-    </ol>
+    <h1 class="seccion-titulo">Factura y detalles de envío</h1>
 
-    <!-- Mensaje de éxito (componente Alert) -->
-    <div class="alert alert-success d-flex align-items-center gap-2 no-imprimir" role="alert">
-      <i class="bi bi-check-circle-fill fs-4"></i>
-      <div><strong>¡Gracias por tu compra!</strong> Te hemos enviado una copia de la factura por correo.</div>
+    <div class="row">
+      <!-- PLANTILLA/COMPONENTE: Formulario de Bootstrap -->
+      <div class="col-lg-7 mb-4">
+        <div class="factura-caja">
+          <h2>Datos de envío</h2>
+          <form>
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="nombre">Nombre</label>
+                <input type="text" class="form-control" id="nombre" placeholder="Tu nombre">
+              </div>
+              <div class="form-group col-md-6">
+                <label for="apellidos">Apellidos</label>
+                <input type="text" class="form-control" id="apellidos" placeholder="Tus apellidos">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input type="email" class="form-control" id="email" placeholder="nombre@ejemplo.com">
+            </div>
+
+            <div class="form-group">
+              <label for="direccion">Dirección</label>
+              <input type="text" class="form-control" id="direccion" placeholder="Calle, número, piso">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="ciudad">Ciudad</label>
+                <input type="text" class="form-control" id="ciudad" placeholder="Ciudad">
+              </div>
+              <div class="form-group col-md-4">
+                <label for="provincia">Provincia</label>
+                <select id="provincia" class="form-control">
+                  <option selected>Elige...</option>
+                  <option>Cádiz</option>
+                  <option>Sevilla</option>
+                  <option>Málaga</option>
+                  <option>Granada</option>
+                </select>
+              </div>
+              <div class="form-group col-md-2">
+                <label for="cp">CP</label>
+                <input type="text" class="form-control" id="cp" placeholder="11001">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="metodoPago">Método de pago</label>
+              <select id="metodoPago" class="form-control">
+                <option selected>Tarjeta</option>
+                <option>PayPal</option>
+                <option>Transferencia</option>
+              </select>
+            </div>
+
+            <div class="form-group form-check">
+              <input type="checkbox" class="form-check-input" id="guardarDatos">
+              <label class="form-check-label" for="guardarDatos">Guardar mis datos para la próxima compra</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Confirmar pedido</button>
+            <a href="carrito.html" class="btn btn-outline-secondary ml-2">Volver al carrito</a>
+          </form>
+        </div>
+      </div>
+
+      <!-- Resumen de factura -->
+      <div class="col-lg-5 mb-4">
+        <div class="factura-caja">
+          <h2>Resumen de factura</h2>
+          <table class="table table-sm">
+            <tbody>
+              <tr>
+                <td>Don Quijote de la Mancha (x1)</td>
+                <td class="text-right">14,95 €</td>
+              </tr>
+              <tr>
+                <td>Introducción a la Ciencia (x1)</td>
+                <td class="text-right">18,50 €</td>
+              </tr>
+              <tr>
+                <td>Mundos de Fantasía (x1)</td>
+                <td class="text-right">21,00 €</td>
+              </tr>
+              <tr>
+                <td>Envío</td>
+                <td class="text-right">0,00 €</td>
+              </tr>
+              <tr class="font-weight-bold border-top">
+                <td>Total</td>
+                <td class="text-right">54,45 €</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="alert alert-success mb-0" role="alert">
+            <strong>Envío estimado:</strong> 2-3 días laborables.
+          </div>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <article class="factura p-4 p-md-5" id="factura">
-      <!-- Cabecera de la factura -->
-      <div class="row g-4 align-items-start mb-4">
-        <div class="col-sm-6">
-          <p class="navbar-brand fs-3 mb-1"><i class="bi bi-book-half text-acento"></i> Página &amp; Tinta</p>
-          <p class="small text-body-secondary mb-0">Página y Tinta S.L. · CIF B11000000<br>Calle Ancha 12, 11001 Cádiz<br>hola@paginaytinta.es</p>
-        </div>
-        <div class="col-sm-6 text-sm-end">
-          <h1 class="h2 mb-1">Factura</h1>
-          <p class="mb-1">Nº <strong id="fac-numero"></strong></p>
-          <p class="mb-2">Fecha: <span id="fac-fecha"></span></p>
-          <span class="sello-pagado">PAGADO</span>
-        </div>
-      </div>
-
-      <!-- Datos del cliente y del envío -->
-      <div class="row g-4 mb-4">
-        <div class="col-md-4">
-          <h2 class="h6 text-uppercase text-body-secondary">Facturar a</h2>
-          <p class="mb-0" id="fac-cliente"></p>
-        </div>
-        <div class="col-md-4">
-          <h2 class="h6 text-uppercase text-body-secondary">Detalles de envío</h2>
-          <p class="mb-0" id="fac-envio"></p>
-        </div>
-        <div class="col-md-4">
-          <h2 class="h6 text-uppercase text-body-secondary">Entrega y pago</h2>
-          <p class="mb-0">Entrega estimada: <strong id="fac-entrega"></strong><br>Forma de pago: <span id="fac-pago"></span></p>
-        </div>
-      </div>
-
-      <!-- Líneas de la factura -->
-      <div class="table-responsive">
-        <table class="table tabla-factura align-middle">
-          <caption class="visually-hidden">Detalle de los libros facturados</caption>
-          <thead>
-            <tr>
-              <th scope="col">#</th>
-              <th scope="col">Descripción</th>
-              <th scope="col" class="text-center">Uds.</th>
-              <th scope="col" class="text-end">Precio</th>
-              <th scope="col" class="text-end">Importe</th>
-            </tr>
-          </thead>
-          <tbody id="fac-lineas"></tbody>
-          <tfoot>
-            <tr><td colspan="4" class="text-end">Base imponible</td><td class="text-end" id="fac-base"></td></tr>
-            <tr><td colspan="4" class="text-end">IVA (4 %)</td><td class="text-end" id="fac-iva"></td></tr>
-            <tr><td colspan="4" class="text-end">Gastos de envío</td><td class="text-end" id="fac-gastos"></td></tr>
-            <tr><td colspan="4" class="text-end fw-bold">TOTAL</td><td class="text-end total-factura" id="fac-total"></td></tr>
-          </tfoot>
-        </table>
-      </div>
-
-      <p class="small text-body-secondary mb-0">Factura generada en una web de prueba con fines educativos. Más información en https://getbootstrap.com</p>
-    </article>
-
-    <div class="d-flex flex-wrap gap-2 justify-content-end mt-4 no-imprimir">
-      <a href="index.html" class="btn btn-outline-primary"><i class="bi bi-house"></i> Volver a la tienda</a>
-      <button class="btn btn-primary" id="imprimir"><i class="bi bi-printer"></i> Imprimir / PDF</button>
-    </div>
-  </main>
-
-  <!-- ===================== FOOTER ===================== -->
-  <footer class="footer-libreria py-4 mt-5">
-    <div class="container small d-flex flex-wrap justify-content-between gap-2">
-      <span>© <span class="anio-actual"></span> Página &amp; Tinta · Calle Ancha 12, Cádiz</span>
-      <span class="enlaces-legales"><a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Cookies</a></span>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Librería Online - Trabajo de Bootstrap (DAW)</p>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/app.js"></script>
+  <!-- Scripts de Bootstrap 4 -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

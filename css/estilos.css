@@ -1,0 +1,106 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f8f9fa;
+  color: #333333;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.hero-personalizado {
+  background-color: #4a2c2a;
+  color: #ffffff;
+  padding: 60px 20px;
+  margin-bottom: 30px;
+  border-radius: 8px;
+}
+
+.hero-personalizado h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.hero-personalizado p {
+  font-size: 1.1rem;
+  color: #f1e6e4;
+}
+
+.seccion-titulo {
+  color: #4a2c2a;
+  text-align: center;
+  margin-bottom: 25px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.card img {
+  height: 220px;
+  object-fit: cover;
+  border-bottom: 1px solid #dddddd;
+}
+
+.card-title {
+  color: #4a2c2a;
+  font-size: 1.1rem;
+}
+
+.precio {
+  color: #198754;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.tabla-carrito thead th {
+  background-color: #4a2c2a;
+  color: #ffffff;
+  text-align: center;
+}
+
+.tabla-carrito td, .tabla-carrito th {
+  vertical-align: middle;
+  text-align: center;
+}
+
+.tabla-carrito tbody tr:hover {
+  background-color: #f2e9e8;
+}
+
+.factura-caja {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.factura-caja h2 {
+  color: #4a2c2a;
+  margin-bottom: 20px;
+}
+
+.resumen-box {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.resumen-box h4 {
+  color: #4a2c2a;
+  margin-bottom: 15px;
+}
+
+footer {
+  background-color: #212529;
+  color: #ffffff;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 40px;
+}
+
+footer p {
+  margin: 0;
+  font-size: 0.95rem;
+}
